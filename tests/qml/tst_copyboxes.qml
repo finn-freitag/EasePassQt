@@ -69,6 +69,19 @@ Item {
             spy.target = t; spy.clear()
             mouseClick(findChild(t, "copyButton"))
             compare(spy.signalArguments[0][0], "123456")
+            t.forceActiveFocus()
+            keySequence(StandardKey.Copy)
+            compare(spy.count, 2)
+            mouseDoubleClickSequence(t, 20, t.height / 2)
+            compare(spy.count, 3)
+            compare(spy.signalArguments[2][0], "123456")
+            t.showToken = false
+            mouseDoubleClickSequence(t, 20, t.height / 2)
+            compare(spy.count, 4)
+            compare(spy.signalArguments[3][0], "123456") // copies the token, not the mask
+            t.doubleClickToCopy = false
+            mouseDoubleClickSequence(t, 20, t.height / 2)
+            compare(spy.count, 4)
             t.progress = 1.7
             compare(findChild(t, "progressRing").value, 1)
             t.progress = -1

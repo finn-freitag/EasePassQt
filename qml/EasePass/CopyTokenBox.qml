@@ -10,6 +10,7 @@ TextField {
     property bool showToken: false
     property real progress: 1.0   // remaining fraction of the TOTP interval
     property bool showProgress: true // false for tokens without expiry (second factor)
+    property bool doubleClickToCopy: true   // C#: AppSettings.DoubleTapToCopy
     property string accessibleName: qsTr("Token")
     signal copyRequested(string text)
 
@@ -25,6 +26,18 @@ TextField {
         if (event.matches(StandardKey.Copy)) {
             root.copy()
             event.accepted = true
+        }
+    }
+    // Double click copies (C#: AppSettings.DoubleTapToCopy). TextInput grabs the mouse, so a
+    // TapHandler never sees the second click; detect it from the released() timing instead.
+    property double _lastRelease: 0
+    onReleased: {
+        const now = Date.now()
+        if (now - _lastRelease <= Qt.styleHints.mouseDoubleClickInterval) {
+            _lastRelease = 0
+            if (root.doubleClickToCopy) root.copy()
+        } else {
+            _lastRelease = now
         }
     }
 

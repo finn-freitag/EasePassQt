@@ -411,6 +411,7 @@ FocusScope {
                             token: root.item.totpCode
                             showToken: true
                             progress: root.item.totpRemaining / root.totpInterval
+                            doubleClickToCopy: root.doubleClickCopy
                             Layout.fillWidth: true
                             onCopyRequested: (t) => root.copy(t, true)
                         }
