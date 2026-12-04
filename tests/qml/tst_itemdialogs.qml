@@ -187,6 +187,36 @@ Item {
             verify(findChild(d, "emailBox").suggestionItems.indexOf("zoe@bank.example") >= 0)
         }
 
+        function test_emailSuggestionChosenByMouse() {
+            const d = openItemDialog()
+            const box = findChild(d, "emailBox")
+            reveal(d, box)
+            mouseClick(box)
+            for (const ch of "zoe") keyClick(ch)
+            compare(box.suggestions, ["zoe@bank.example"])
+            tryVerify(() => box.suggestionsOpen)
+            const list = findChild(box, "suggestionList")
+            tryVerify(() => list.count === 1 && list.itemAtIndex(0) && list.itemAtIndex(0).visible)
+            mouseClick(list.itemAtIndex(0))
+            tryCompare(box, "text", "zoe@bank.example")
+            compare(testContext.editor.email, "zoe@bank.example")
+            tryVerify(() => !box.suggestionsOpen)
+        }
+
+        function test_emailSuggestionChosenByKeyboard() {
+            const d = openItemDialog()
+            const box = findChild(d, "emailBox")
+            reveal(d, box)
+            mouseClick(box)
+            for (const ch of "bank") keyClick(ch)
+            tryVerify(() => box.suggestionsOpen)
+            keyClick(Qt.Key_Down)
+            keyClick(Qt.Key_Return)
+            compare(box.text, "zoe@bank.example")
+            compare(testContext.editor.email, "zoe@bank.example")
+            verify(d.visible)
+        }
+
         function test_passwordReuseWarning() {
             const d = openItemDialog()
             const warning = findChild(d, "reuseWarning")

@@ -80,10 +80,19 @@ TextField {
         objectName: "suggestionPopup"
         y: root.height + Theme.spacingXS
         width: root.width
-        padding: Theme.spacingXS
+        // Styles such as FluentWinUI3 set the per-side paddings and insets themselves, which
+        // would win over `padding` and leave the list only a few pixels high (unclickable).
+        topPadding: Theme.spacingXS
+        bottomPadding: Theme.spacingXS
+        leftPadding: Theme.spacingXS
+        rightPadding: Theme.spacingXS
+        topInset: 0
+        bottomInset: 0
+        leftInset: 0
+        rightInset: 0
         focus: false
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
-        implicitHeight: Math.min(list.contentHeight, 300) + 2 * padding
+        implicitHeight: Math.min(list.contentHeight, 300) + topPadding + bottomPadding
 
         background: Rectangle {
             color: Theme.card
